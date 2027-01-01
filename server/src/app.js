@@ -1,11 +1,14 @@
 
 const express = require("express");
 const cors = require("cors");
-
+const config = require("./config/env");
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+    origin: config.clientUrl,
+    credentials: true
+}));
 app.use(express.json());
 
 // Test API
